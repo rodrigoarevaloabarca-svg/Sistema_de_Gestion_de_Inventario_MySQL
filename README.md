@@ -1,78 +1,64 @@
-Este es un proyecto de Sistema de Gestión de Inventario desarrollado en Python con integración a una base de datos MySQL. A continuación, presento la documentación técnica estructurada para que puedas presentarla o mantener el código de forma profesional.
+📦 Sistema de Gestión de Inventario (Python + MySQL)
+Una aplicación de consola robusta para el control de inventarios, diseñada bajo una arquitectura modular. Permite realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) completas, gestionando la persistencia en una base de datos relacional.
 
-📦 Documentación: Sistema de Gestión de Inventario
-1. Descripción General
-Este sistema permite administrar un catálogo de productos almacenado en una base de datos relacional. El software sigue el patrón de diseño modular, separando la lógica de representación de datos (Clase Producto), el acceso a datos (Base de Datos) y la interacción con el usuario (Interfaz de Consola).
+🚀 Características
+Persistencia de Datos: Conexión eficiente mediante mysql-connector.
 
-2. Estructura del Proyecto
-El proyecto se divide en tres archivos principales:
+Arquitectura Modular: Separación clara entre modelos (Producto), controladores (Datos) y capa de persistencia (BaseDatos).
 
-Producto.py: Define el modelo de datos y la estructura del objeto Producto.
+Interfaz de Usuario: Menú interactivo en consola con validación de tipos de datos.
 
-BaseDatos.py: Contiene toda la lógica de conexión y consultas SQL (CRUD).
+Gestión de Stock: Control detallado de precios, descuentos, peso y registro automático de fechas.
 
-Main.py: Orquestador del programa y menú interactivo.
+🛠️ Requisitos Previos
+Python 3.x
 
-3. Especificaciones Técnicas
-A. Modelo de Datos (Producto.py)
-La clase Producto utiliza encapsulamiento (atributos privados con __) para proteger la integridad de los datos.
-
-Atributos principales:
-| Atributo | Tipo | Descripción |
-| :--- | :--- | :--- |
-| id | Int | Identificador único (Primary Key en DB) |
-| nombre | String | Nombre comercial del producto |
-| precio | Float | Valor unitario |
-| stock | Int | Cantidad disponible en bodega |
-| fecha_ingreso | DateTime | Registro automático de creación |
-
-B. Módulo de Persistencia (BaseDatos.py)
-Utiliza la librería mysql-connector-python. Implementa las operaciones CRUD:
-
-Create: registrar_producto()
-
-Read: listar_productos() y buscar_producto_por_id()
-
-Update: ejecutar_actualizacion_unica()
-
-Delete: eliminar_producto()
-
-C. Interfaz de Usuario (Main.py)
-Un bucle while infinito que gestiona las entradas del usuario mediante un diccionario de funciones, lo que optimiza la legibilidad y evita el exceso de sentencias if-elif.
-
-4. Requisitos del Sistema
-Para ejecutar este proyecto, asegúrate de cumplir con:
-
-Python 3.x instalado.
-
-MySQL Server en ejecución.
+MySQL Server
 
 Librería de conexión:
 
 Bash
 pip install mysql-connector-python
-Base de Datos: Se requiere una base de datos llamada Ejercicio_BD y una tabla Productos con las columnas correspondientes (ID autoincremental, Nombre, Categoría, Marca, Precio, Stock, Descuento, Peso, FechaIngreso).
+🏗️ Configuración de la Base de Datos
+El proyecto incluye un script SQL de inicialización. Para configurar tu entorno:
 
-5. Diagrama de Flujo Lógico
-A continuación se detalla cómo interactúan los módulos:
+Dirígete a la carpeta assets/.
 
-Inicio: El usuario ejecuta Main.py.
+Ejecuta el script SQL (por ejemplo, script_creacion.sql) en tu cliente MySQL (Workbench, terminal o phpMyAdmin).
 
-Selección: El usuario elige una opción (ej. Registrar).
+El script creará automáticamente la base de datos Ejercicio_BD y la tabla Productos con la estructura necesaria.
 
-Captura: Main.py solicita los datos y crea una instancia de la clase Producto.
+📂 Estructura del Proyecto
+Plaintext
+📂 Proyecto_Inventario
+├── 📄 main.py                # Punto de entrada (Menú Principal)
+├── 📂 Modulos                # Lógica del sistema
+│   ├── 📄 Producto.py        # Clase Modelo
+│   ├── 📄 BaseDatos.py       # Consultas SQL y conexión
+│   └── 📄 Datos.py           # Funciones de interfaz y lógica de negocio
+└── 📂 assets                 # Recursos estáticos
+    └── 📄 Script             # Script de creación de BD y tablas
+⚙️ Configuración de Acceso
+Modifica las credenciales en Modulos/BaseDatos.py para que coincidan con tu servidor local:
 
-Persistencia: Se envía el objeto a BaseDatos.py.
+Python
+def conectar_bd():
+    return mysql.connector.connect(
+        host="localhost",
+        user="tu_usuario",
+        password="tu_password",
+        database="Ejercicio_BD"
+    )
+🖥️ Ejecución
+Para iniciar el sistema, ejecuta el comando desde el directorio raíz:
 
-SQL: Se abre conexión, se ejecuta el INSERT y se cierra la conexión.
+Bash
+python main.py
+Funciones Principales:
+📋 Listado: Visualización formateada con alineación de columnas.
 
-Feedback: El sistema confirma la operación al usuario.
+✨ Registro: Validación de entradas numéricas para evitar cierres inesperados.
 
-6. Manejo de Errores
-El sistema incluye bloques try-except para prevenir cierres inesperados en:
+📝 Actualización: Modificación selectiva de campos por ID.
 
-Fallos de conexión a la base de datos.
-
-Entradas de texto donde se esperan números (ej. Precios o IDs).
-
-Intentos de actualización de productos inexistentes.
+🗑️ Eliminación: Confirmación de borrado mediante el identificador único.
