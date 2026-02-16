@@ -1,6 +1,7 @@
 class Producto:
     def __init__(self, productoid=None, nombre=None, categoria=None, marca=None,
-                 precio=None, stock=None, descuento=None, peso=None, fecha_ingreso=None):
+                 precio=0.0, stock=0, descuento=0.0, peso=0.0, fecha_ingreso=None):
+
         self.__id = productoid
         self.__nombre = nombre
         self.__categoria = categoria

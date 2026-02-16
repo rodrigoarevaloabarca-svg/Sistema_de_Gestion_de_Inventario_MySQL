@@ -15,6 +15,8 @@ def conectar_bd():
         print(f"❌ Error de conexión: {err}")
         return None
 
+
+
 def registrar_producto(producto):
     conexion = conectar_bd()
     if conexion:
@@ -55,18 +57,21 @@ def listar_productos():
     print(subrayado)
 
     if conexion:
-        cursor = conexion.cursor()
-        cursor.execute("SELECT * FROM Productos")
-        for row in cursor.fetchall():
-            p = Producto(
-                productoid=row[0], nombre=row[1], categoria=row[2],
-                marca=row[3], precio=row[4], stock=row[5],
-                descuento=row[6], peso=row[7], fecha_ingreso=row[8]
-            )
-            lista.append(p)
-
-        cursor.close()
-        conexion.close()
+        try:
+            cursor = conexion.cursor()
+            cursor.execute("SELECT * FROM Productos")
+            for row in cursor.fetchall():
+                p = Producto(
+                    productoid=row[0], nombre=row[1], categoria=row[2],
+                    marca=row[3], precio=row[4], stock=row[5],
+                    descuento=row[6], peso=row[7], fecha_ingreso=row[8]
+                )
+                lista.append(p)
+        except Exception as e:
+            print("")
+        finally:
+            cursor.close()
+            conexion.close()
 
     print(subrayado)
     return lista
