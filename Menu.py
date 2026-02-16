@@ -1,48 +1,12 @@
-from Modulos.BaseDatos import listar_productos, registrar_producto, eliminar_producto, menu_actualizar_producto
-from Modulos.Producto import Producto
-
-
-def listar():
-    print("\n" + "═" * 30)
-    print("📋  LISTADO DE INVENTARIO")
-    print("═" * 30)
-    productos = listar_productos()
-    if not productos:
-        print("📭 No hay productos registrados.")
-    for p in productos:
-        print(p)
-
-
-def registrar():
-    print("\n" + "✨ REGISTRAR NUEVO PRODUCTO")
-    try:
-        nombre = input("📛 Nombre: ")
-        cat = input("🗂️ Categoría: ")
-        marca = input("🏢 Marca: ")
-        precio = float(input("💰 Precio: "))
-        stock = int(input("🔢 Stock: "))
-        desc = float(input("📉 Descuento: "))
-        peso = float(input("⚖️ Peso: "))
-
-        nuevo = Producto(nombre=nombre, categoria=cat, marca=marca, descuento=desc, peso=peso, precio=precio,
-                         stock=stock)
-        registrar_producto(nuevo)
-    except ValueError:
-        print("❌ Error: Por favor, ingrese valores numéricos válidos para precio, stock, descuento o peso.")
-
-
-def salir():
-    print("\n👋 Saliendo del sistema... ¡Que tenga un gran día!")
-    exit()
-
+from Modulos.Datos import eliminar, salir, registrar,menu_actualizar_producto,menu_listar
 
 def menu_principal():
-    # Diccionario de funciones con iconos para el flujo
+    # Diccionario de funciones
     opciones = {
-        '1': listar,
+        '1': menu_listar,
         '2': registrar,
         '3': menu_actualizar_producto,
-        '4': lambda: eliminar_producto(int(input("🗑️ Ingrese el ID del producto a eliminar: "))),
+        '4': eliminar,
         '5': salir
     }
 

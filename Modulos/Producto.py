@@ -45,6 +45,7 @@ class Producto:
             f"🆔 {str(self.__id).ljust(4)} | "
             f"📦 {self.__nombre.ljust(34)} | "
             f"🏢 {self.__marca.ljust(17)} | "
+            f"📂 {self.__categoria.ljust(15)} | "
             f"💰 {str(f'${self.__precio:,.2f}').rjust(10)} | "
             f"🔢 {str(self.__stock).rjust(5)} ud. | "
             f"📉 {str(self.__descuento).rjust(5)}% | "

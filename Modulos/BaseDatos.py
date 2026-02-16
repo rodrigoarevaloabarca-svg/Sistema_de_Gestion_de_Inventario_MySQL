@@ -43,6 +43,7 @@ def listar_productos():
         f"🆔 {'ID'.ljust(4)} | "
         f"📦 {'NOMBRE DEL PRODUCTO'.ljust(34)} | "
         f"🏢 {'MARCA'.ljust(17)} | "
+        f"📂 {'CATEGORIA'.ljust(17)} | "
         f"💰 {'PRECIO'.rjust(10)} | "
         f"🔢 {'STOCK'.rjust(5)} ud. | "
         f"📉 {'DESC.'.rjust(5)}% | "
@@ -98,44 +99,8 @@ def buscar_producto_por_id(id_prod):
             cursor.close()
             conexion.close()
 
-def menu_actualizar_producto():
-    print("\n--- 📝 MODIFICAR PRODUCTO ---")
-    id_producto = input("👉 Ingrese el ID del producto que desea modificar: ")
 
-    producto_actual = buscar_producto_por_id(id_producto)
-    if not producto_actual:
-        return
-
-    opciones = {
-        "1": ("Nombre", "📛 Nombre"),
-        "2": ("Categoria", "🗂️ Categoría"),
-        "3": ("Marca", "🏢 Marca"),
-        "4": ("Precio", "💵 Precio"),
-        "5": ("Stock", "🔢 Stock"),
-        "6": ("descuento", "📉 Descuento"),
-        "7": ("peso", "⚖️ Peso")
-    }
-
-    print("\n❓ ¿Qué desea modificar?")
-    for clave, valor in opciones.items():
-        print(f"   {clave}. {valor[1]}")
-
-    seleccion = input("\nSeleccione una opción (1-7): ")
-
-    if seleccion in opciones:
-        columna_bd, nombre_legible = opciones[seleccion]
-        nuevo_valor = input(f"🆕 Ingrese el nuevo valor para {nombre_legible}: ")
-
-        exito = ejecutar_actualizacion_unica(id_producto, columna_bd, nuevo_valor)
-
-        if exito:
-            print(f"✨ {nombre_legible} actualizado con éxito.")
-        else:
-            print("❌ Hubo un error al actualizar.")
-    else:
-        print("🚫 Opción no válida.")
-
-def ejecutar_actualizacion_unica(id_prod, columna, valor):
+def actualizar(id_prod, columna, valor):
     conexion = conectar_bd()
     if conexion:
         try:
