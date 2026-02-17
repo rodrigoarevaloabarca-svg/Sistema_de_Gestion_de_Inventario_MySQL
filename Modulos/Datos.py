@@ -96,10 +96,14 @@ def menu_actualizar_producto():
 
 def eliminar():
     print("\n" + "🗑️ ELIMINAR PRODUCTO")
-    productoid =int(input("🗑️ Ingrese el ID del producto a eliminar: "))
-    eliminar_producto(productoid)
 
+    productoid = int(input("🗑️ Ingrese el ID del producto a eliminar: "))
+    confirmar = input(F"Estas Seguro q quieres eliminar el producto con ID {productoid}? (S/N):").lower()
 
+    if confirmar == "s":
+        eliminar_producto(productoid)
+    else:
+        print("Eliminacion cancelada por el usuario.")
 
 def salir():
     print("\n👋 Saliendo del sistema... ¡Que tenga un gran día!")
